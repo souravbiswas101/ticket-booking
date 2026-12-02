@@ -14,7 +14,7 @@ const getMyBookings = async (req: Request, res: Response): Promise<void> => {
 };
 
 const cancelBooking = async (req: Request, res: Response): Promise<void> => {
-  const id = parseId(req.params.id);
+  const id = parseId(req.params.id as string);
   const booking = await bookingService.cancelBooking(id, req.user!.id);
   sendResponse(res, 200, "Booking cancelled successfully", booking);
 };

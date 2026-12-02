@@ -16,19 +16,19 @@ const getAllEvents = async (req: Request, res: Response): Promise<void> => {
 };
 
 const getEventById = async (req: Request, res: Response): Promise<void> => {
-  const id = parseId(req.params.id);
+  const id = parseId(req.params.id as string);
   const event = await eventService.getEventById(id);
   sendResponse(res, 200, "Event retrieved successfully", event);
 };
 
 const updateEvent = async (req: Request, res: Response): Promise<void> => {
-  const id = parseId(req.params.id);
+  const id = parseId(req.params.id as string);
   const event = await eventService.updateEvent(id, req.user!.id, req.body);
   sendResponse(res, 200, "Event updated successfully", event);
 };
 
 const deleteEvent = async (req: Request, res: Response): Promise<void> => {
-  const id = parseId(req.params.id);
+  const id = parseId(req.params.id as string);
   await eventService.deleteEvent(id, req.user!.id);
   sendResponse(res, 200, "Event deleted successfully", null);
 };
